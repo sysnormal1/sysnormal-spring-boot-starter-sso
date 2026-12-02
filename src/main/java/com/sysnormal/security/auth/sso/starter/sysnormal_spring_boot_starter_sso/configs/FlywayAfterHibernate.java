@@ -51,7 +51,7 @@ public class FlywayAfterHibernate {
                     .baselineOnMigrate(springProperties.getFlyway().isBaselineOnMigrate())
                     .load();
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.error("ssoFlyway: {}", e.getMessage(), e);
         }
         logger.debug("END {}.{}", this.getClass().getSimpleName(), "ssoFlyway");
         return result;
@@ -69,12 +69,12 @@ public class FlywayAfterHibernate {
                     flyway.migrate();
                     logger.debug("Flyway migrations executed after Hibernate initialization.");
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    logger.error("ssoRunFlywayAfterHibernate: {}", e.getMessage(), e);
                 }
                 logger.debug("END {}.{}", this.getClass().getSimpleName(), "ssoRunFlywayAfterHibernate.ApplicationRunner");
             };
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.error("ssoRunFlywayAfterHibernate: {}", e.getMessage(), e);
         }
         logger.debug("END {}.{}", this.getClass().getSimpleName(), "ssoRunFlywayAfterHibernate");
         return result;

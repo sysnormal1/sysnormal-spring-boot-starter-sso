@@ -64,7 +64,7 @@ public class ServerAutoConfiguration {
                 }
             };
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.error("ssoWebServerCustomizer: {}", e.getMessage(), e);
         }
         logger.debug("END {}.{}", this.getClass().getSimpleName(), "ssoWebServerCustomizer");
         return result;

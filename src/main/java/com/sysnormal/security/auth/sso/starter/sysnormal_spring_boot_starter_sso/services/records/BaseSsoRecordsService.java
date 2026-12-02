@@ -70,7 +70,7 @@ public abstract class BaseSsoRecordsService<E extends BaseSsoEntity<E>,R extends
                 }
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.error("getSpecificationFromJsonNode: {}", e.getMessage(), e);
         }
         logger.debug("END {}.{}", this.getClass().getSimpleName(), "getSpecificationFromJsonNode");
         return result;

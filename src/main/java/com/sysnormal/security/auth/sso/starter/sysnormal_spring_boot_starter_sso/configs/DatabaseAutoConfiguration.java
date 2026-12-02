@@ -83,7 +83,7 @@ public class DatabaseAutoConfiguration {
                     .driverClassName(properties.getDriverClassName())
                     .build();
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.error("ssoDataSource: {}", e.getMessage(), e);
         }
         logger.debug("END {}.{}", this.getClass().getSimpleName(), "ssoDataSource");
         return result;
@@ -116,7 +116,7 @@ public class DatabaseAutoConfiguration {
                     .properties(jpaProps)
                     .build();
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.error("ssoEntityManagerFactory: {}", e.getMessage(), e);
         }
         logger.debug("END {}.{}", this.getClass().getSimpleName(), entityManagerFactoryQualifier);
         return result;
@@ -137,7 +137,7 @@ public class DatabaseAutoConfiguration {
         try {
             result = new JpaTransactionManager(ssoEntityManagerFactory);
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.error("ssoTransactionManager: {}", e.getMessage(), e);
         }
         logger.debug("END {}.{}", this.getClass().getSimpleName(), transactionManagerQualifier);
         return result;

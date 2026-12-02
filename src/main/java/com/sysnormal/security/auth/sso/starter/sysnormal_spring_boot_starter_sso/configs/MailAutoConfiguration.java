@@ -48,7 +48,7 @@ public class MailAutoConfiguration {
             result.setProtocol(props.getProtocol());
             result.getJavaMailProperties().putAll(props.getProperties());
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.error("ssoMailSender: {}", e.getMessage(), e);
         }
         logger.debug("END {}.{}", this.getClass().getSimpleName(), "ssoMailSender");
         return result;

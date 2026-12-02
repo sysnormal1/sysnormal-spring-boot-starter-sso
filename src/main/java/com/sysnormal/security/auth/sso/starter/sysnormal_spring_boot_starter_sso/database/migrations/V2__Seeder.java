@@ -463,7 +463,7 @@ public class V2__Seeder extends BaseJavaMigration {
                 stmt.execute(query);
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.error("migrate: {}", e.getMessage(), e);
         }
     }
 }
